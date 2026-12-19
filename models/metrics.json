@@ -1,0 +1,483 @@
+{
+  "project": "Customer Churn Prediction & Retention Dashboard",
+  "random_state": 42,
+  "split": {
+    "strategy": "stratified_80_20",
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "train_churn_rate": 0.2654,
+    "test_churn_rate": 0.2654,
+    "scale_pos_weight": 2.7686,
+    "cv_folds": 5
+  },
+  "engineered_features": [
+    "num_addon_services",
+    "avg_monthly_charge_tenure",
+    "has_streaming",
+    "is_auto_pay",
+    "tenure_group"
+  ],
+  "transformed_feature_count": 48,
+  "transformed_feature_names": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen",
+    "num_addon_services",
+    "avg_monthly_charge_tenure",
+    "has_streaming",
+    "is_auto_pay",
+    "gender_Female",
+    "gender_Male",
+    "Partner_No",
+    "Partner_Yes",
+    "Dependents_No",
+    "Dependents_Yes",
+    "PhoneService_No",
+    "PhoneService_Yes",
+    "MultipleLines_No",
+    "MultipleLines_Yes",
+    "InternetService_DSL",
+    "InternetService_Fiber optic",
+    "InternetService_No",
+    "OnlineSecurity_No",
+    "OnlineSecurity_Yes",
+    "OnlineBackup_No",
+    "OnlineBackup_Yes",
+    "DeviceProtection_No",
+    "DeviceProtection_Yes",
+    "TechSupport_No",
+    "TechSupport_Yes",
+    "StreamingTV_No",
+    "StreamingTV_Yes",
+    "StreamingMovies_No",
+    "StreamingMovies_Yes",
+    "Contract_Month-to-month",
+    "Contract_One year",
+    "Contract_Two year",
+    "PaperlessBilling_No",
+    "PaperlessBilling_Yes",
+    "PaymentMethod_Bank transfer (automatic)",
+    "PaymentMethod_Credit card (automatic)",
+    "PaymentMethod_Electronic check",
+    "PaymentMethod_Mailed check",
+    "tenure_group_0-12 mo",
+    "tenure_group_13-24 mo",
+    "tenure_group_25-36 mo",
+    "tenure_group_37-48 mo",
+    "tenure_group_49-60 mo",
+    "tenure_group_61-72 mo"
+  ],
+  "models": {
+    "Logistic Regression": {
+      "best_params": {
+        "clf__class_weight": {
+          "0": 1.0,
+          "1": 2.0
+        },
+        "clf__C": 45.203537
+      },
+      "cv_roc_auc": 0.8477,
+      "cv_roc_auc_std": 0.0104,
+      "cv_pr_auc": 0.6644,
+      "cv_recall_default_thr": 0.7264,
+      "cv_f1_default_thr": 0.6333,
+      "chosen_threshold": 0.41,
+      "threshold_rationale": "Maximizes F1 (0.632) subject to Recall >= 75% on CV out-of-fold predictions (OOF Recall=0.808, Precision=0.519, flagged=41.3%).",
+      "test_default": {
+        "threshold": 0.5,
+        "accuracy": 0.7637,
+        "precision": 0.5419,
+        "recall": 0.7086,
+        "f1": 0.6141,
+        "roc_auc": 0.8417,
+        "pr_auc": 0.643,
+        "confusion_matrix": {
+          "tn": 811,
+          "fp": 224,
+          "fn": 109,
+          "tp": 265
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.41,
+        "accuracy": 0.7374,
+        "precision": 0.5034,
+        "recall": 0.7995,
+        "f1": 0.6178,
+        "roc_auc": 0.8417,
+        "pr_auc": 0.643,
+        "confusion_matrix": {
+          "tn": 740,
+          "fp": 295,
+          "fn": 75,
+          "tp": 299
+        }
+      }
+    },
+    "Random Forest": {
+      "best_params": {
+        "clf__n_estimators": 400,
+        "clf__min_samples_split": 2,
+        "clf__min_samples_leaf": 12,
+        "clf__max_features": "log2",
+        "clf__max_depth": 8,
+        "clf__class_weight": "balanced"
+      },
+      "cv_roc_auc": 0.8484,
+      "cv_roc_auc_std": 0.0105,
+      "cv_pr_auc": 0.6645,
+      "cv_recall_default_thr": 0.796,
+      "cv_f1_default_thr": 0.6311,
+      "chosen_threshold": 0.54,
+      "threshold_rationale": "Maximizes F1 (0.635) subject to Recall >= 75% on CV out-of-fold predictions (OOF Recall=0.751, Precision=0.549, flagged=36.3%).",
+      "test_default": {
+        "threshold": 0.5,
+        "accuracy": 0.753,
+        "precision": 0.5226,
+        "recall": 0.8021,
+        "f1": 0.6329,
+        "roc_auc": 0.8441,
+        "pr_auc": 0.6466,
+        "confusion_matrix": {
+          "tn": 761,
+          "fp": 274,
+          "fn": 74,
+          "tp": 300
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.54,
+        "accuracy": 0.7686,
+        "precision": 0.5456,
+        "recall": 0.7674,
+        "f1": 0.6378,
+        "roc_auc": 0.8441,
+        "pr_auc": 0.6466,
+        "confusion_matrix": {
+          "tn": 796,
+          "fp": 239,
+          "fn": 87,
+          "tp": 287
+        }
+      }
+    },
+    "XGBoost": {
+      "best_params": {
+        "clf__subsample": 0.65,
+        "clf__reg_lambda": 5.0,
+        "clf__reg_alpha": 0.1,
+        "clf__n_estimators": 450,
+        "clf__min_child_weight": 12,
+        "clf__max_depth": 2,
+        "clf__learning_rate": 0.02,
+        "clf__gamma": 0.3,
+        "clf__colsample_bytree": 0.55
+      },
+      "cv_roc_auc": 0.8496,
+      "cv_roc_auc_std": 0.0116,
+      "cv_pr_auc": 0.6668,
+      "cv_recall_default_thr": 0.814,
+      "cv_f1_default_thr": 0.6307,
+      "chosen_threshold": 0.55,
+      "threshold_rationale": "Maximizes F1 (0.636) subject to Recall >= 75% on CV out-of-fold predictions (OOF Recall=0.771, Precision=0.542, flagged=37.8%).",
+      "test_default": {
+        "threshold": 0.5,
+        "accuracy": 0.7445,
+        "precision": 0.5118,
+        "recall": 0.8128,
+        "f1": 0.6281,
+        "roc_auc": 0.8472,
+        "pr_auc": 0.6657,
+        "confusion_matrix": {
+          "tn": 745,
+          "fp": 290,
+          "fn": 70,
+          "tp": 304
+        }
+      },
+      "test_tuned": {
+        "threshold": 0.55,
+        "accuracy": 0.7544,
+        "precision": 0.5259,
+        "recall": 0.7594,
+        "f1": 0.6214,
+        "roc_auc": 0.8472,
+        "pr_auc": 0.6657,
+        "confusion_matrix": {
+          "tn": 779,
+          "fp": 256,
+          "fn": 90,
+          "tp": 284
+        }
+      }
+    }
+  },
+  "smote_cv_ablation_xgboost": {
+    "cv_roc_auc": 0.8465,
+    "cv_pr_auc": 0.6591,
+    "cv_recall": 0.7264,
+    "cv_f1": 0.632
+  },
+  "selected_model": {
+    "name": "XGBoost",
+    "pipeline_path": "models/churn_pipeline.joblib",
+    "decision_threshold": 0.55,
+    "threshold_rationale": "Maximizes F1 (0.636) subject to Recall >= 75% on CV out-of-fold predictions (OOF Recall=0.771, Precision=0.542, flagged=37.8%).",
+    "justification": "Selected XGBoost because it achieved the strongest overall ranking quality (CV ROC-AUC=0.8496, Test ROC-AUC=0.8472, Test PR-AUC=0.6657) compared with runner-up Random Forest (CV ROC-AUC=0.8484, Test ROC-AUC=0.8441, Test PR-AUC=0.6466). With cost-sensitive class weighting already prioritizing churners, the OOF-tuned decision threshold (0.55 vs. 0.50, slightly higher) balances precision and outreach load while still catching 75.9% of actual churners on the test set (F1=0.6214, Precision=0.5259).",
+    "test_metrics_default_0_50": {
+      "threshold": 0.5,
+      "accuracy": 0.7445,
+      "precision": 0.5118,
+      "recall": 0.8128,
+      "f1": 0.6281,
+      "roc_auc": 0.8472,
+      "pr_auc": 0.6657,
+      "confusion_matrix": {
+        "tn": 745,
+        "fp": 290,
+        "fn": 70,
+        "tp": 304
+      }
+    },
+    "test_metrics_tuned": {
+      "threshold": 0.55,
+      "accuracy": 0.7544,
+      "precision": 0.5259,
+      "recall": 0.7594,
+      "f1": 0.6214,
+      "roc_auc": 0.8472,
+      "pr_auc": 0.6657,
+      "confusion_matrix": {
+        "tn": 779,
+        "fp": 256,
+        "fn": 90,
+        "tp": 284
+      }
+    }
+  },
+  "shap_status": "ok",
+  "top_shap_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "mean_abs_shap": 0.5263
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.4026
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "mean_abs_shap": 0.2998
+    },
+    {
+      "feature": "Contract_Two year",
+      "mean_abs_shap": 0.219
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "mean_abs_shap": 0.1776
+    },
+    {
+      "feature": "InternetService_No",
+      "mean_abs_shap": 0.1455
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.1413
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "mean_abs_shap": 0.0921
+    },
+    {
+      "feature": "avg_monthly_charge_tenure",
+      "mean_abs_shap": 0.0875
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_abs_shap": 0.0834
+    },
+    {
+      "feature": "tenure_group_0-12 mo",
+      "mean_abs_shap": 0.0801
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "mean_abs_shap": 0.0658
+    },
+    {
+      "feature": "StreamingMovies_No",
+      "mean_abs_shap": 0.0621
+    },
+    {
+      "feature": "TechSupport_No",
+      "mean_abs_shap": 0.0591
+    },
+    {
+      "feature": "OnlineSecurity_Yes",
+      "mean_abs_shap": 0.0499
+    }
+  ],
+  "top_xgb_gain_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "gain": 401.0208,
+      "share_pct": 26.72
+    },
+    {
+      "feature": "Contract_Two year",
+      "gain": 127.053,
+      "share_pct": 8.46
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "gain": 93.9514,
+      "share_pct": 6.26
+    },
+    {
+      "feature": "tenure_group_0-12 mo",
+      "gain": 91.657,
+      "share_pct": 6.11
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "gain": 86.4525,
+      "share_pct": 5.76
+    },
+    {
+      "feature": "InternetService_No",
+      "gain": 57.6011,
+      "share_pct": 3.84
+    },
+    {
+      "feature": "Contract_One year",
+      "gain": 56.419,
+      "share_pct": 3.76
+    },
+    {
+      "feature": "tenure",
+      "gain": 38.7024,
+      "share_pct": 2.58
+    },
+    {
+      "feature": "tenure_group_61-72 mo",
+      "gain": 31.7648,
+      "share_pct": 2.12
+    },
+    {
+      "feature": "OnlineSecurity_Yes",
+      "gain": 27.0024,
+      "share_pct": 1.8
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "gain": 26.1303,
+      "share_pct": 1.74
+    },
+    {
+      "feature": "StreamingMovies_No",
+      "gain": 25.9505,
+      "share_pct": 1.73
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "gain": 24.2484,
+      "share_pct": 1.62
+    },
+    {
+      "feature": "MonthlyCharges",
+      "gain": 23.5363,
+      "share_pct": 1.57
+    },
+    {
+      "feature": "StreamingTV_Yes",
+      "gain": 21.5589,
+      "share_pct": 1.44
+    }
+  ],
+  "shap_base_value_log_odds": 0.015,
+  "sample_customer_explanations": [
+    {
+      "customerID": "5178-LMXOP",
+      "actual_churn": 1,
+      "churn_probability": 0.9479,
+      "top_risk_reasons": [
+        {
+          "feature": "tenure",
+          "reason": "Tenure: 1 month",
+          "shap_value": 0.8363
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "reason": "On a month-to-month contract",
+          "shap_value": 0.3741
+        },
+        {
+          "feature": "InternetService_Fiber optic",
+          "reason": "Has fiber optic internet",
+          "shap_value": 0.2711
+        }
+      ],
+      "top_protective_factor": {
+        "feature": "PhoneService_No",
+        "reason": "Has phone service",
+        "shap_value": -0.014
+      }
+    },
+    {
+      "customerID": "9611-CTWIH",
+      "actual_churn": 1,
+      "churn_probability": 0.8867,
+      "top_risk_reasons": [
+        {
+          "feature": "tenure",
+          "reason": "Tenure: 3 months",
+          "shap_value": 0.3871
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "reason": "On a month-to-month contract",
+          "shap_value": 0.3858
+        },
+        {
+          "feature": "InternetService_Fiber optic",
+          "reason": "Has fiber optic internet",
+          "shap_value": 0.278
+        }
+      ],
+      "top_protective_factor": {
+        "feature": "MultipleLines_No",
+        "reason": "Single/no phone line",
+        "shap_value": -0.039
+      }
+    },
+    {
+      "customerID": "3334-CTHOL",
+      "actual_churn": 1,
+      "churn_probability": 0.8008,
+      "top_risk_reasons": [
+        {
+          "feature": "tenure",
+          "reason": "Tenure: 1 month",
+          "shap_value": 0.9352
+        },
+        {
+          "feature": "Contract_Month-to-month",
+          "reason": "On a month-to-month contract",
+          "shap_value": 0.3742
+        },
+        {
+          "feature": "TotalCharges",
+          "reason": "Total billed: $49.95",
+          "shap_value": 0.1682
+        }
+      ],
+      "top_protective_factor": {
+        "feature": "InternetService_Fiber optic",
+        "reason": "Does not have fiber optic internet",
+        "shap_value": -0.3314
+      }
+    }
+  ]
+}
